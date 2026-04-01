@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DIBACOM | Digital Banks Curator</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#f7f9fb",
+              "secondary-fixed": "#d5e3fc",
+              "on-secondary-container": "#57657a",
+              "surface": "#f7f9fb",
+              "primary-fixed": "#dae2ff",
+              "outline-variant": "#c3c6d6",
+              "on-tertiary-fixed-variant": "#812800",
+              "on-primary-fixed-variant": "#0040a2",
+              "surface-container-high": "#e6e8ea",
+              "surface-tint": "#0c56d0",
+              "on-background": "#191c1e",
+              "surface-variant": "#e0e3e5",
+              "error": "#ba1a1a",
+              "tertiary": "#7b2600",
+              "on-error": "#ffffff",
+              "on-primary-container": "#c4d2ff",
+              "secondary-fixed-dim": "#b9c7df",
+              "inverse-on-surface": "#eff1f3",
+              "primary": "#003d9b",
+              "on-secondary": "#ffffff",
+              "error-container": "#ffdad6",
+              "on-tertiary-fixed": "#380d00",
+              "surface-bright": "#f7f9fb",
+              "on-surface-variant": "#434654",
+              "secondary-container": "#d5e3fc",
+              "surface-container-low": "#f2f4f6",
+              "on-error-container": "#93000a",
+              "tertiary-fixed-dim": "#ffb59b",
+              "surface-container-highest": "#e0e3e5",
+              "tertiary-container": "#a33500",
+              "outline": "#737685",
+              "on-tertiary": "#ffffff",
+              "inverse-primary": "#b2c5ff",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#b2c5ff",
+              "on-tertiary-container": "#ffc6b2",
+              "on-surface": "#191c1e",
+              "on-secondary-fixed": "#0d1c2e",
+              "secondary": "#515f74",
+              "surface-container": "#eceef0",
+              "on-primary-fixed": "#001848",
+              "inverse-surface": "#2d3133",
+              "tertiary-fixed": "#ffdbcf",
+              "primary-container": "#0052cc",
+              "on-secondary-fixed-variant": "#3a485b",
+              "on-primary": "#ffffff",
+              "surface-dim": "#d8dadc"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ticker-wrap { overflow: hidden; }
+        .ticker { display: inline-block; white-space: nowrap; animation: ticker 30s linear infinite; }
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+<!-- Top Navigation Bar -->
+<nav class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0px_20px_40px_rgba(25,28,30,0.06)]">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-black tracking-tighter text-blue-800 dark:text-blue-200 font-headline uppercase">DIBACOM</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-blue-700 dark:text-blue-400 font-bold border-b-2 border-blue-700 font-headline tracking-tight transition-all duration-200" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Comparison</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Academy</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Account</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-slate-500 hover:text-blue-700 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800 h-[1px] w-full"></div>
+</nav>
+<!-- Stock Market Ticker -->
+<section class="bg-surface-container py-2 border-b border-outline-variant/20 overflow-hidden">
+<div class="ticker-wrap flex">
+<div class="ticker flex space-x-12 px-6">
+<div class="flex items-center space-x-2"><span class="font-headline font-bold text-sm">NU (Nubank)</span> <span class="text-primary font-bold">US$ 11.42</span> <span class="text-green-600 text-xs">+1.2%</span></div>
+<div class="flex items-center space-x-2"><span class="font-headline font-bold text-sm">BIDI11 (Inter)</span> <span class="text-primary font-bold">R$ 22.15</span> <span class="text-red-600 text-xs">-0.4%</span></div>
+<div class="flex items-center space-x-2"><span class="font-headline font-bold text-sm">BPAC11 (BTG)</span> <span class="text-primary font-bold">R$ 31.80</span> <span class="text-green-600 text-xs">+0.8%</span></div>
+<div class="flex items-center space-x-2"><span class="font-headline font-bold text-sm">C6 (Private)</span> <span class="text-slate-500 font-bold">Stable</span> <span class="text-slate-400 text-xs">0.0%</span></div>
+<!-- Duplicate for seamless scroll -->
+<div class="flex items-center space-x-2"><span class="font-headline font-bold text-sm">NU (Nubank)</span> <span class="text-primary font-bold">US$ 11.42</span> <span class="text-green-600 text-xs">+1.2%</span></div>
+<div class="flex items-center space-x-2"><span class="font-headline font-bold text-sm">BIDI11 (Inter)</span> <span class="text-primary font-bold">R$ 22.15</span> <span class="text-red-600 text-xs">-0.4%</span></div>
+<div class="flex items-center space-x-2"><span class="font-headline font-bold text-sm">BPAC11 (BTG)</span> <span class="text-primary font-bold">R$ 31.80</span> <span class="text-green-600 text-xs">+0.8%</span></div>
+<div class="flex items-center space-x-2"><span class="font-headline font-bold text-sm">C6 (Private)</span> <span class="text-slate-500 font-bold">Stable</span> <span class="text-slate-400 text-xs">0.0%</span></div>
+</div>
+</div>
+</section>
+<main class="max-w-7xl mx-auto px-6 py-12">
+<!-- Hero Header -->
+<header class="mb-16">
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tight text-on-surface mb-4">
+                Financial <span class="text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary-container">Ecosystem</span>
+</h1>
+<p class="text-secondary text-xl max-w-2xl font-light leading-relaxed">
+                A curated analysis of the leading digital banking institutions for the next generation of investors.
+            </p>
+</header>
+<!-- Main Comparison Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+<!-- Nubank Block -->
+<div class="group bg-surface-container-lowest p-8 rounded-xl shadow-[0px_20px_40px_rgba(25,28,30,0.06)] hover:scale-[1.02] transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div class="h-12 w-12 bg-purple-100 flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-purple-700" data-icon="payments">payments</span>
+</div>
+<span class="text-xs font-bold font-headline bg-primary-fixed text-on-primary-fixed-variant px-3 py-1 rounded-full uppercase">Growth</span>
+</div>
+<h3 class="font-headline text-2xl font-extrabold text-on-surface mb-2">Nubank</h3>
+<p class="text-secondary text-sm mb-6 leading-relaxed">The purple giant. Unmatched user experience and massive retail scale.</p>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Yield (CDI)</p>
+<p class="font-headline text-xl font-bold text-primary">100%</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Stock</p>
+<p class="font-headline text-lg font-bold text-on-surface">$11.42</p>
+</div>
+</div>
+<div class="h-16 w-full flex items-end gap-1">
+<div class="w-full bg-primary-container/20 rounded-t-sm h-1/2"></div>
+<div class="w-full bg-primary-container/20 rounded-t-sm h-2/3"></div>
+<div class="w-full bg-primary-container/20 rounded-t-sm h-3/4"></div>
+<div class="w-full bg-primary-container rounded-t-sm h-full"></div>
+</div>
+</div>
+</div>
+<!-- Inter Block -->
+<div class="group bg-surface-container-lowest p-8 rounded-xl shadow-[0px_20px_40px_rgba(25,28,30,0.06)] hover:scale-[1.02] transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div class="h-12 w-12 bg-orange-100 flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-orange-600" data-icon="account_balance">account_balance</span>
+</div>
+<span class="text-xs font-bold font-headline bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full uppercase">Stability</span>
+</div>
+<h3 class="font-headline text-2xl font-extrabold text-on-surface mb-2">Inter</h3>
+<p class="text-secondary text-sm mb-6 leading-relaxed">The Super App pioneer. Comprehensive investment platform for all.</p>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Yield (CDI)</p>
+<p class="font-headline text-xl font-bold text-primary">102%</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Stock</p>
+<p class="font-headline text-lg font-bold text-on-surface">R$ 22.15</p>
+</div>
+</div>
+<div class="h-16 w-full flex items-end gap-1">
+<div class="w-full bg-primary-container/20 rounded-t-sm h-3/4"></div>
+<div class="w-full bg-primary-container/20 rounded-t-sm h-full"></div>
+<div class="w-full bg-primary-container rounded-t-sm h-2/3"></div>
+<div class="w-full bg-primary-container/20 rounded-t-sm h-1/2"></div>
+</div>
+</div>
+</div>
+<!-- C6 Bank Block -->
+<div class="group bg-surface-container-lowest p-8 rounded-xl shadow-[0px_20px_40px_rgba(25,28,30,0.06)] hover:scale-[1.02] transition-all duration-300 border-l-4 border-slate-900">
+<div class="flex justify-between items-start mb-6">
+<div class="h-12 w-12 bg-slate-900 flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-white" data-icon="credit_card">credit_card</span>
+</div>
+<span class="text-xs font-bold font-headline bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded-full uppercase">Premium</span>
+</div>
+<h3 class="font-headline text-2xl font-extrabold text-on-surface mb-2">C6 Bank</h3>
+<p class="text-secondary text-sm mb-6 leading-relaxed">Sophisticated rewards. Carbon tags and heavy personalization.</p>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Yield (CDI)</p>
+<p class="font-headline text-xl font-bold text-primary">110%</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Status</p>
+<p class="font-headline text-lg font-bold text-on-surface">Private</p>
+</div>
+</div>
+<div class="h-16 w-full flex items-end gap-1">
+<div class="w-full bg-primary-container rounded-t-sm h-1/2"></div>
+<div class="w-full bg-primary-container/20 rounded-t-sm h-1/2"></div>
+<div class="w-full bg-primary-container rounded-t-sm h-3/4"></div>
+<div class="w-full bg-primary-container rounded-t-sm h-full"></div>
+</div>
+</div>
+</div>
+<!-- BTG Pactual Block -->
+<div class="group bg-surface-container-lowest p-8 rounded-xl shadow-[0px_20px_40px_rgba(25,28,30,0.06)] hover:scale-[1.02] transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div class="h-12 w-12 bg-blue-100 flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-blue-900" data-icon="trending_up">trending_up</span>
+</div>
+<span class="text-xs font-bold font-headline bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full uppercase">Authority</span>
+</div>
+<h3 class="font-headline text-2xl font-extrabold text-on-surface mb-2">BTG Pactual</h3>
+<p class="text-secondary text-sm mb-6 leading-relaxed">Investment banking excellence scaled for the digital consumer.</p>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Yield (CDI)</p>
+<p class="font-headline text-xl font-bold text-primary">105%</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Stock</p>
+<p class="font-headline text-lg font-bold text-on-surface">R$ 31.80</p>
+</div>
+</div>
+<div class="h-16 w-full flex items-end gap-1">
+<div class="w-full bg-primary-container/20 rounded-t-sm h-full"></div>
+<div class="w-full bg-primary-container rounded-t-sm h-3/4"></div>
+<div class="w-full bg-primary-container/20 rounded-t-sm h-2/3"></div>
+<div class="w-full bg-primary-container rounded-t-sm h-5/6"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Call to Action Banner -->
+<section class="bg-primary rounded-2xl overflow-hidden relative mb-16 p-8 md:p-12 flex flex-col md:flex-row items-center justify-between text-white">
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+<div class="relative z-10 max-w-xl">
+<h2 class="font-headline text-3xl md:text-4xl font-extrabold mb-4 leading-tight">Maximize your savings with automated vaults.</h2>
+<p class="text-primary-container font-light text-lg mb-8 md:mb-0">Discover how "caixinhas" are revolutionizing personal liquidity and goal-based investing for modern students.</p>
+</div>
+<a class="relative z-10 bg-white text-primary px-8 py-4 rounded-md font-headline font-bold hover:bg-primary-fixed transition-colors shadow-xl" href="#">Learn more about caixinhas</a>
+</section>
+<!-- Performance Overview Table -->
+<section class="mb-16">
+<div class="flex justify-between items-baseline mb-8">
+<h2 class="font-headline text-3xl font-extrabold text-on-surface">Performance Overview</h2>
+<a class="text-primary font-bold text-sm uppercase tracking-widest hover:underline" href="#">View Full Analysis</a>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_20px_40px_rgba(25,28,30,0.06)] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-8 py-6 font-headline text-[10px] uppercase font-bold text-secondary tracking-widest">Institution</th>
+<th class="px-8 py-6 font-headline text-[10px] uppercase font-bold text-secondary tracking-widest">Market Cap</th>
+<th class="px-8 py-6 font-headline text-[10px] uppercase font-bold text-secondary tracking-widest">P/E Ratio</th>
+<th class="px-8 py-6 font-headline text-[10px] uppercase font-bold text-secondary tracking-widest">Digital Growth</th>
+<th class="px-8 py-6 font-headline text-[10px] uppercase font-bold text-secondary tracking-widest">Rating</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center space-x-3">
+<div class="h-2 w-2 rounded-full bg-purple-600"></div>
+<span class="font-headline font-bold">Nubank</span>
+</div>
+</td>
+<td class="px-8 py-6 font-headline font-bold text-on-surface">$55.4B</td>
+<td class="px-8 py-6 font-headline">24.2</td>
+<td class="px-8 py-6">
+<div class="flex items-center text-green-600 font-bold">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="north_east">north_east</span> 12.5%
+                                    </div>
+</td>
+<td class="px-8 py-6"><span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded">STRONG BUY</span></td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center space-x-3">
+<div class="h-2 w-2 rounded-full bg-orange-600"></div>
+<span class="font-headline font-bold">Inter</span>
+</div>
+</td>
+<td class="px-8 py-6 font-headline font-bold text-on-surface">$2.8B</td>
+<td class="px-8 py-6 font-headline">15.8</td>
+<td class="px-8 py-6">
+<div class="flex items-center text-green-600 font-bold">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="north_east">north_east</span> 8.2%
+                                    </div>
+</td>
+<td class="px-8 py-6"><span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 rounded">ACCUMULATE</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center space-x-3">
+<div class="h-2 w-2 rounded-full bg-slate-900"></div>
+<span class="font-headline font-bold">C6 Bank</span>
+</div>
+</td>
+<td class="px-8 py-6 font-headline font-bold text-on-surface">Private</td>
+<td class="px-8 py-6 font-headline">N/A</td>
+<td class="px-8 py-6">
+<div class="flex items-center text-blue-600 font-bold">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="horizontal_rule">horizontal_rule</span> 5.1%
+                                    </div>
+</td>
+<td class="px-8 py-6"><span class="bg-slate-100 text-slate-800 text-[10px] font-bold px-2 py-1 rounded">WATCH</span></td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center space-x-3">
+<div class="h-2 w-2 rounded-full bg-blue-900"></div>
+<span class="font-headline font-bold">BTG Pactual</span>
+</div>
+</td>
+<td class="px-8 py-6 font-headline font-bold text-on-surface">$24.1B</td>
+<td class="px-8 py-6 font-headline">11.4</td>
+<td class="px-8 py-6">
+<div class="flex items-center text-green-600 font-bold">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="north_east">north_east</span> 6.4%
+                                    </div>
+</td>
+<td class="px-8 py-6"><span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded">BUY</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 w-full py-12 px-6 mt-auto">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+<div class="max-w-xs">
+<div class="font-headline font-bold text-slate-400 mb-6 tracking-tighter text-2xl">DIBACOM</div>
+<p class="font-inter text-xs text-slate-500 leading-relaxed">
+                    © 2024 DIBACOM Digital Curator. Empowering student financial literacy through data-driven insights and institutional transparency.
+                </p>
+</div>
+<div class="grid grid-cols-2 gap-12">
+<div>
+<h4 class="font-headline font-bold text-on-surface text-sm mb-4">Resources</h4>
+<ul class="space-y-3">
+<li><a class="font-inter text-xs text-slate-500 hover:text-blue-600 transition-colors" href="#">Financial Glossary</a></li>
+<li><a class="font-inter text-xs text-slate-500 hover:text-blue-600 transition-colors" href="#">Bank Comparison Methodology</a></li>
+<li><a class="font-inter text-xs text-slate-500 hover:text-blue-600 transition-colors" href="#">Student Loans Guide</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface text-sm mb-4">Legal</h4>
+<ul class="space-y-3">
+<li><a class="font-inter text-xs text-slate-500 hover:text-blue-600 transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-inter text-xs text-slate-500 hover:text-blue-600 transition-colors" href="#">Terms of Service</a></li>
+<li><a class="font-inter text-xs text-slate-500 hover:text-blue-600 transition-colors" href="#">Cookie Settings</a></li>
+</ul>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
